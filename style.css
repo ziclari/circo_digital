@@ -17,6 +17,7 @@
 
     --color-header-start: #9D65A4;
     --color-header-end: #9d65a48c;
+
 }
 
 * {
@@ -129,3 +130,63 @@ fieldset legend{
     object-fit: contain;
 }
 
+/* --- CRAZY EFFECTS --- */
+
+.crazy-bubble {
+    position: fixed;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.1) 60%, rgba(100, 200, 255, 0.3) 100%);
+    box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.6), 0 2px 5px rgba(0,0,0,0.2);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    pointer-events: none; /* Let clicks pass through */
+    z-index: 9999;
+    animation: floatBubble 1.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+@keyframes floatBubble {
+    0% {
+        transform: translate(0, 0) scale(0.5);
+        opacity: 0.8;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--tx), var(--ty)) scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* Confetti Effect */
+.crazy-confetti {
+    position: fixed;
+    width: 12px;
+    height: 12px;
+    pointer-events: none;
+    z-index: 9999;
+    border-radius: 2px;
+    animation: blastConfetti 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+@keyframes blastConfetti {
+    0% {
+        transform: translate(0, 0) rotate(0deg) scale(0.5);
+        opacity: 1;
+    }
+    80% {
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(1.2);
+        opacity: 0;
+    }
+}
+
+/* Emoji Effect */
+.crazy-emoji {
+    position: fixed;
+    font-size: 34px;
+    pointer-events: none;
+    z-index: 9999;
+    animation: blastConfetti 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
