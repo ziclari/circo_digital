@@ -1,0 +1,131 @@
+@font-face {
+    font-family: "w95";
+    src: url("./fonts/W95FA.otf") format("opentype");
+    font-weight: normal;
+    font-style: normal;
+}
+
+/* Color variables */
+:root {
+    --color-bg: black;
+    --color-window: #E4DBD2;
+    --color-text: black;
+    --color-white: white;
+
+    --color-shadow-light: rgba(255, 255, 255, 0.5);
+    --color-shadow-dark: rgba(0, 0, 0, 0.5);
+
+    --color-header-start: #9D65A4;
+    --color-header-end: #9d65a48c;
+}
+
+* {
+    font-family: "w95", sans-serif;
+}
+
+body {
+    background-color: var(--color-bg);
+}
+
+#base {
+    background-image: url("https://static.vecteezy.com/system/resources/previews/006/452/123/non_2x/blue-sky-cloud-texture-background-vector.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+#windows {
+    z-index: 1; /* fixed (no px) */
+    top: 200px;
+    left: 360px;
+    position: absolute;
+    width: 1200px;
+    height: 700px;
+    background-color: var(--color-window);
+    box-shadow:
+        inset -6px -6px 0 var(--color-shadow-dark),
+        inset 6px 6px 0 var(--color-shadow-light);
+}
+
+.button {
+    background-color: var(--color-window);
+    color: var(--color-text);
+    font-size: 40px;
+    cursor: pointer;
+    border: none;
+
+    box-shadow:
+        inset -2px -2px 0 var(--color-shadow-dark),
+        inset 2px 2px 0 var(--color-shadow-light);
+    border: 2px solid;
+    border-color: 
+        var(--color-shadow-light) 
+        var(--color-shadow-dark) 
+        var(--color-shadow-dark) 
+        var(--color-shadow-light);
+
+}
+
+.button:hover {
+    filter: brightness(0.98);
+}
+
+.button:active {
+    box-shadow:
+        inset 2px 2px 0 var(--color-shadow-dark),
+        inset -2px -2px 0 var(--color-shadow-light);
+    border-color: 
+            var(--color-shadow-dark) 
+            var(--color-shadow-light) 
+            var(--color-shadow-light) 
+            var(--color-shadow-dark);
+    transform: translate(2px, 2px);
+}
+.cross {
+    z-index: 2;
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    padding: 10px 20px;
+}
+
+.continue {
+    z-index: 2; /* fixed */
+    position: absolute;
+    bottom: 40px;
+    right: 20px;
+    padding: 10px 100px;
+}
+
+h1 {
+    font-size: 42px;
+    padding: 20px;
+    color: var(--color-white);
+    font-weight: bold;
+    margin: 10px;
+    background: linear-gradient(
+        to right,
+        var(--color-header-start),
+        var(--color-header-end)
+    );
+}
+fieldset{
+    padding: 30px;
+    margin: 20px;
+}
+fieldset legend{
+    font-size: 32px;
+}
+.group{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap:  16px;
+    margin-bottom: 16px;
+}
+
+.group button img{
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+}
+
